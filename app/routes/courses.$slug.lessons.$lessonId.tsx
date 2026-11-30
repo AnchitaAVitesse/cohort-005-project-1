@@ -33,6 +33,7 @@ import { Button } from "~/components/ui/button";
 import { Card, CardContent } from "~/components/ui/card";
 import {
   AlertTriangle,
+  BookOpen,
   CheckCircle2,
   ChevronDown,
   ChevronLeft,
@@ -1169,10 +1170,20 @@ export default function LessonViewer({ loaderData }: Route.ComponentProps) {
 
           {/* Lesson Content */}
           {contentHtml && (
-            <div
-              className="prose prose-neutral dark:prose-invert mb-8 max-w-none"
-              dangerouslySetInnerHTML={{ __html: contentHtml }}
-            />
+            <Card className="mb-8 gap-0 overflow-hidden py-0">
+              <div className="flex items-center gap-3 border-b bg-muted/30 px-6 py-4 sm:px-8">
+                <div className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <BookOpen className="size-4" />
+                </div>
+                <h2 className="text-sm font-semibold">Lesson notes</h2>
+              </div>
+              <CardContent className="px-6 py-6 sm:px-8 sm:py-8">
+                <div
+                  className="prose prose-neutral dark:prose-invert prose-headings:tracking-tight prose-p:leading-7 prose-li:leading-7 max-w-none"
+                  dangerouslySetInnerHTML={{ __html: contentHtml }}
+                />
+              </CardContent>
+            </Card>
           )}
 
           {!contentHtml && !lesson.videoUrl && (
